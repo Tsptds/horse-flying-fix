@@ -6,37 +6,24 @@ namespace this_plugin {
             static void install();
 
         private:
-            static void quitGame();
+            // Actor::InitHavok rebuilds the character controller (SetScale, save load, race change...).
+            // The rebuild puts a mounted rider's 3D back into its own collision group, so the rider's
+            // capsule collides with the horse and pushes it up. Re-apply the horse's group afterwards.
+            static void reapplyMountCollision(RE::Actor* a_rider);
 
-            struct QuitGameHook {
-                    static void hook() {
-                        Hooks::quitGame();
-                        orig();
+            template <std::size_t ID>
+            struct InitHavokHook {
+                    static void thunk(RE::Actor* a_this) {
+                        func(a_this);
+                        reapplyMountCollision(a_this);
                     }
 
-                    static inline std::string logName = "QuitGame";
-                    static inline REL::Relocation<decltype(hook)> orig;
-                    static inline REL::RelocationID srcFunc = REL::RelocationID{35545, 36544};
-                    static inline uint64_t srcFuncOffset = REL::Relocate(0x35, 0x1AE);
+                    static inline REL::Relocation<decltype(thunk)> func;
 
-                    static void install() {
-                        Hooking::writeCall<QuitGameHook>();
-                    }
-            };
-
-            struct QuitGameDetoursHook {
-                    static void hook() {
-                        Hooks::quitGame();
-                        orig();
-                    }
-
-                    static inline std::string logName = "QuitGameDetours";
-                    using FuncType = decltype(&hook);
-                    static inline FuncType orig;
-                    static inline REL::RelocationID srcFunc = REL::RelocationID{35552, 36551};
-
-                    static void install() {
-                        // Hooking::writeDetour<QuitGameDetoursHook>();
+                    static void install(REL::VariantID a_vtable, const char* a_name) {
+                        REL::Relocation<std::uintptr_t> vtbl{a_vtable};
+                        func = vtbl.write_vfunc(0x66, thunk);
+                        INFO("InitHavok hook installed on {} vtable", a_name);
                     }
             };
     };

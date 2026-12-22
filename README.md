@@ -1,4 +1,4 @@
-# ***Template SKSE Project for Skyrim SE - CommonLibSSE-NG***
+# ***Horse Flying Bug Fix - CommonLibSSE-NG***
 
 ## ***Runtime requirements***
 
