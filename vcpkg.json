@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "skse-clibng-template",
+  "version-string": "0.0.1",
+  "description": "SKSE CommonLibSSE-NG Template",
+  "homepage": "https://github.com/epinter/skse-clibng-template",
+  "features": {
+    "plugin": {
+      "description": "SKSE plugin",
+      "dependencies": [
+        {
+          "name": "commonlib-shared",
+          "features": [
+            "ini"
+          ]
+        },
+        "directxmath",
+        "directxtk",
+        "rapidcsv",
+        {
+          "name": "spdlog",
+          "default-features": false,
+          "features": [
+            "wchar"
+          ]
+        },
+        "xbyak",
+        "boost-algorithm"
+      ]
+    }
+  },
+  "default-features": [
+    "plugin"
+  ]
+}
