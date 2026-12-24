@@ -10,7 +10,7 @@ extern "C" DLLEXPORT bool SKSEPlugin_Load(const SKSE::LoadInterface *skse)
 
     INFO("'{} {}' by {} / Skyrim '{}'", Plugin::Name, Plugin::VersionString, Plugin::Author, REL::Module::get().version().string());
 
-    SKSE::Init(skse, {.log = false, .trampoline = true, .trampolineSize = 64});
+    SKSE::Init(skse, {.log = false, .trampoline = false});
 
     this_plugin::GameEventHandler::getInstance().onLoad(Plugin::Name);
     INFO("{} loaded.", Plugin::Name);
